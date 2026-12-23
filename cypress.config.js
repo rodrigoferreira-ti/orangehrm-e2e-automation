@@ -5,7 +5,7 @@ module.exports = defineConfig({
     setupNodeEvents(on, config) {
       // implement node event listeners here      
     },
-  baseUrl: 'https://opensource-demo.orangehrmlive.com',
-  testIsolation: false, // impedir recarregar a página em casa iteração no site.
+    baseUrl: 'https://opensource-demo.orangehrmlive.com',
+    testIsolation: true,
   },  
 });

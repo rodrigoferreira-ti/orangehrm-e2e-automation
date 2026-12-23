@@ -7,9 +7,9 @@ export const HOME_ELEMENTS = {
     logoutLink: '.oxd-dropdown-menu a[href*="/auth/logout"]'
   },
   FORGOT_PASSWORD_LINK: '.orangehrm-login-forgot',
-  CREDITS_LINK: 'p[data-v-7b563373] a',
+  CREDITS_LINK: '.orangehrm-copyright a',
   SOCIAL_MEDIA_LINKS: '.orangehrm-login-footer-sm a',
-  ERROR_MESSAGE: '[data-v-87fcf455] .oxd-text'
+  ERROR_MESSAGE: '.oxd-alert-content-text'
 };
 
 export default HOME_ELEMENTS;
