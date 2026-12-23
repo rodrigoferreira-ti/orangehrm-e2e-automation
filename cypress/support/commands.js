@@ -30,5 +30,13 @@ Cypress.Commands.add('login', (username, password) => { // Efetuar o login de fo
     cy.get(HOME_ELEMENTS.LOGIN_ELEMENTS.usernameInput).type(username);
     cy.get(HOME_ELEMENTS.LOGIN_ELEMENTS.passwordInput).type(password);
     cy.get(HOME_ELEMENTS.LOGIN_ELEMENTS.submitButton).click();
- });
+});
+
+Cypress.Commands.add('loginSession', (username, password) => {
+    cy.session([username, password], () => {
+        cy.visit('/');
+        cy.login(username, password);
+        cy.url().should('include', '/web/index.php/dashboard/index');
+    });
+});
 
