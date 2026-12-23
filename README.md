@@ -1,90 +1,79 @@
-# 🧪 Cypress E2E Automation - OrangeHRM
+# OrangeHRM — Automação E2E com Cypress
 
 [![Executar Testes Cypress](https://github.com/rodrigoferreira-ti/orangehrm-e2e-automation/actions/workflows/main.yml/badge.svg)](https://github.com/rodrigoferreira-ti/orangehrm-e2e-automation/actions/workflows/main.yml)
-![Cypress Version](https://img.shields.io/badge/cypress-13.x-04C38C?logo=cypress)
-![Node Version](https://img.shields.io/badge/node-v22-green?logo=node.js)
 
-Projeto de automação de testes End-to-End (E2E) cobrindo os principais fluxos da plataforma de demonstração OrangeHRM. O foco da arquitetura foi a manutenibilidade, separação de responsabilidades (elementos vs. massa) e integração contínua via CI/CD.
+Suíte de testes End-to-End (E2E) com Cypress para os principais fluxos da aplicação OrangeHRM, estruturada com foco em isolamento de testes, manutenibilidade de seletores e execução contínua via GitHub Actions.
 
----
+## Decisões Técnicas
 
-## 🎯 Cenários Cobertos
+- **Isolamento de testes (`testIsolation: true`):** cada `it()` executa em um estado limpo de browser (cookies, storage e sessão zerados), evitando dependência de ordem e flakiness entre cenários.
+- **Centralização de seletores (`support/elements/`):** mapeamento de elementos semânticos separado dos arquivos de teste, reduzindo o impacto de mudanças na interface.
+- **Reutilização com Custom Commands (`support/commands.js`):** encapsulamento de ações recorrentes (como `cy.login()`) para manter os cenários legíveis e enxutos.
+- **Separação de massa de dados (`fixtures/`):** credenciais e dados de teste isolados em JSON, desacoplados da lógica de automação.
 
-* [x] Validação de elementos estruturais e links institucionais / redes sociais
-* [x] Fluxo de recuperação de senha (*Reset Password*)
-* [x] Autenticação com credenciais padrão válidas
-* [x] Validação de mensagens de erro para credenciais inválidas
-* [x] Limpeza e persistência de sessão de login (*cookies/session storage*)
+## Cenários Cobertos
 
----
+- Validação de elementos estruturais e links institucionais/redes sociais na tela inicial
+- Fluxo de recuperação de senha (*Reset Password*)
+- Autenticação com credenciais válidas
+- Validação de mensagem de erro para credenciais inválidas
 
-## 🔮 Próximos Passos (Roadmap de Testes)
+## Estrutura do Projeto
 
-Planejamento para as próximas iterações da suíte de testes na área autenticada (**Dashboard**):
+```text
+orangehrm-e2e-automation/
+├── .github/
+│   └── workflows/
+│       └── main.yml        # Pipeline CI (execução headless + upload de evidências em falhas)
+├── cypress/
+│   ├── e2e/                # Especificações de testes (.cy.js)
+│   ├── fixtures/           # Massa estática de testes (JSON)
+│   └── support/
+│       ├── elements/       # Mapeamento centralizado de seletores
+│       ├── commands.js     # Custom commands (ex: cy.login)
+│       └── e2e.js          # Hooks e configurações globais
+├── cypress.config.js
+└── package.json
+```
 
-- [ ] **Gerenciamento de Sessão:** Implementação de `cy.session()` para reaproveitar autenticação sem relogar a cada teste
-- [ ] **Validação de Widgets:** Verificação estrutural dos cards principais (*Time at Work*, *My Actions* e *Quick Launch*)
-- [ ] **Interações de Quick Launch:** Testes de navegação rápida via atalhos do painel
-- [ ] **Filtro da Barra Lateral:** Validação do campo de busca dinâmica de módulos na sidebar
-- [ ] **Modal de Sistema:** Abertura e fechamento do modal *About* através do dropdown de perfil do usuário
-
-## 🏗️ Estrutura do Projeto
-
-O repositório adota uma abordagem modular para evitar código duplicado e seletores espalhados nos testes:
-
-cypress/
-  ├── e2e/               # Especificações de testes (.cy.js)  
-  ├── fixtures/          # Massa estática de testes em formato JSON puro  
-  ├── support/  
-  │    ├── elements/     # Centralização de seletores CSS em constantes  
-  │    ├── commands.js   # Custom commands reutilizáveis (ex: cy.login)  
-  │    └── e2e.js        # Configurações globais e tratamento de exceções  
-.github/workflows/       # Pipeline CI com GitHub Actions  
-
----
-
-## ⚙️ Tecnologias Utilizadas
-
-* [Cypress](https://www.cypress.io/) — Framework principal de automação E2E
-* JavaScript (ES6+) — Linguagem padrão do projeto
-* GitHub Actions — Pipeline de Integração Contínua para execução headless
-* Artifacts — Coleta automática de screenshots e vídeos apenas em falhas
-
----
-
-## 🚀 Como Executar o Projeto Localmente
+## Como Executar Localmente
 
 ### Pré-requisitos
-* Node.js (versão 20 ou superior recomendada)
-* npm instalado
 
-### 1. Clonar o repositório
-git clone https://github.com/rodrigoferreira-ti/cypress-orangehrm-e2e.git
-cd cypress-orangehrm-e2e
+- Node.js 20+
+- npm
 
-### 2. Instalar as dependências
+### Instalação
+
+```bash
+git clone https://github.com/rodrigoferreira-ti/orangehrm-e2e-automation.git
+cd orangehrm-e2e-automation
 npm install
+```
 
-### 3. Executar os testes
+### Execução
 
-Modo Interativo (Cypress GUI):
+Modo interativo (interface do Cypress):
+
+```bash
 npx cypress open
-(Selecione "E2E Testing" e escolha o navegador de sua preferência)
+```
 
-Modo Headless (Terminal / CI):
+Modo headless (terminal / CI):
+
+```bash
 npx cypress run
+```
 
----
+## Integração Contínua (CI/CD)
 
-## 🔄 Pipeline CI/CD
+O workflow em `.github/workflows/main.yml` executa a suíte automaticamente em todo `push` e `pull_request` na branch `main`, em ambiente `ubuntu-latest`. Screenshots e vídeos são anexados como artefatos apenas quando ocorre falha (`if: failure()`).
 
-A suíte de testes roda automaticamente a cada push ou pull_request para a branch main.
-* Execução em ambiente Linux (ubuntu-latest).
-* Upload de artefatos (cypress/screenshots e cypress/videos) acionado condicionalmente apenas se houver falha de execução (if: failure()).
+## Próximos Passos
 
----
+- Reaproveitamento de sessão autenticada com `cy.session()` para os cenários de Dashboard
+- Cobertura dos módulos autenticados (widgets do Dashboard, busca na sidebar e modal *About*)
 
-## 👤 Autor
+## Autor
 
-Desenvolvido por Rodrigo Ferreira  
-GitHub: https://github.com/rodrigoferreira-ti
+Rodrigo Ferreira — [github.com/rodrigoferreira-ti](https://github.com/rodrigoferreira-ti)
